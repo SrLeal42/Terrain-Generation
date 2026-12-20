@@ -1,0 +1,33 @@
+# Glossário
+
+- **ADR**: Architecture Decision Record; registro de uma decisão arquitetural (ver [adr/README.md](adr/README.md)).
+- **CDLOD**: Continuous Distance-Dependent Level of Detail; LOD de terreno em quadtree com uma malha-grade reutilizada, altura lida de textura e morph contínuo entre níveis.
+- **Chunk**: bloco de 128 m × 128 m de dados do mundo.
+- **Comando**: mensagem serializável enviada da UI para a engine.
+- **COOP/COEP**: headers HTTP que isolam a origem (`crossOriginIsolated`), necessários para `SharedArrayBuffer`.
+- **Floating origin**: reposicionamento da origem para manter precisão numérica longe de (0, 0, 0).
+- **Geomorphing / morph**: interpolação gradual entre níveis de LOD para evitar saltos visuais.
+- **Golden tests**: testes que comparam hashes da geração para seeds fixas com valores gravados.
+- **Halo de dependência**: regiões vizinhas consultadas ao gerar um chunk, por terem estradas ou plataformas que o alcançam.
+- **Heightfield**: shape de física baseada em heightmap.
+- **Heightmap**: matriz de alturas `H(x, z) = y`.
+- **Impostor octaédrico**: textura com um objeto visto de vários ângulos, usada no lugar da malha à distância.
+- **Interpolação baricêntrica**: altura obtida dentro de um triângulo a partir dos três vértices; reproduz a superfície renderizada.
+- **Interpolação de renderização**: estado visual interpolado entre dois passos fixos de física.
+- **Junção (`JunctionKind`)**: tipo de nó do grafo viário (continuação, T, X, rotatória, saída, acesso, trevo).
+- **Layer (camada)**: nível vertical de uma superfície; 0 é o solo, > 0 são estruturas elevadas (pontes e viadutos, futuro).
+- **Limite de Nyquist**: frequência máxima representável por uma grade; oitavas de ruído com comprimento de onda menor que o espaçamento são descartadas no LOD.
+- **LOD**: nível de detalhe (menos polígonos com a distância).
+- **Macrorregião / região local**: células da rede viária hierárquica (rodovias e cidades / estradas secundárias e saídas).
+- **Preview / commit**: fase de arraste (barata) e fase de soltar (custosa) de um parâmetro.
+- **Quadtree**: divisão recursiva em quatro regiões.
+- **Skirt**: borda vertical que esconde rachaduras entre malhas de LOD diferentes.
+- **Splat**: mistura de texturas do terreno por máscaras.
+- **Teste varrido (swept)**: verificação de colisão ao longo de todo o deslocamento de um volume.
+- **Thin Instances**: instâncias GPU baratas do BabylonJS, sem objeto JavaScript por cópia.
+- **Velocidade de projeto**: velocidade para a qual um trecho de estrada foi dimensionado.
+- **WFC**: Wave Function Collapse, algoritmo de preenchimento por restrições locais.
+- **WorldHost**: interface que a engine implementa e a UI consome.
+- **WorldProtocol**: comandos, estado e métricas serializáveis, independentes do processo onde a engine roda.
+- **`yHint`**: altura de referência passada a `querySurface` para escolher a camada correta quando há superfícies sobrepostas.
+- **Z-fighting**: cintilação causada por duas superfícies quase na mesma profundidade.
