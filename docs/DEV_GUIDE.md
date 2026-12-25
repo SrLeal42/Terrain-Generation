@@ -110,6 +110,7 @@ Projeto isolado, sem React: BabylonJS e, se necessário, Havok. É uma **prova d
 ### Fase 4 — Instancing e otimização
 
 - Thin Instances por modelo/LOD/chunk, cadeia de LOD dos assets, impostores octaédricos, KTX2.
+- Pipeline de assets com geração automática de LODs, manifestos, `tools/asset-review` e verificação no CI ([ASSETS §4](ASSETS.md#4-pipeline)).
 - Instâncias ajustadas à altura do nó do CDLOD.
 - Culling espacial, vegetação por densidade, orçamentos por categoria.
 
@@ -188,6 +189,10 @@ Pausas de GC prejudicam o p99. Nos caminhos críticos (passo de física, `queryS
 ### 3.4 Decisões
 
 - Toda decisão arquitetural nova ou revisada vira um ADR em `docs/adr/` (ver [adr/README.md](adr/README.md)).
+
+### 3.5 Devlog
+
+- Marcos, problemas interessantes e métricas de antes/depois são registrados **na hora** em `docs/devlog/` (ver [devlog/README.md](devlog/README.md)), incluindo capturas de tela do "antes".
 
 ---
 

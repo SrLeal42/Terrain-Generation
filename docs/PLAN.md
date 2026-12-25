@@ -11,9 +11,10 @@ O planejamento original foi dividido nos documentos abaixo, já com as decisões
 | [SPEC.md](SPEC.md) | Arquitetura e especificação técnica: tecnologias, versões, hospedagem, princípios, estrutura de pastas, determinismo, contrato de dados, streaming e CDLOD, terreno, estradas, cidades, objetos, física, parâmetros, UI ↔ engine, ferramentas de debug |
 | [DEV_GUIDE.md](DEV_GUIDE.md) | Fases e critérios de conclusão, planos B, regras de código (determinismo, GC, fronteiras), testes, riscos, questões em aberto |
 | [DESIGN.md](DESIGN.md) | Estética do site e do mundo: layout, HUD, overlay de debug, telas, aparência, áudio |
-| [ASSETS.md](ASSETS.md) | Fontes e licenças, orçamentos por categoria, pipeline, registro de assets |
+| [ASSETS.md](ASSETS.md) | Fontes e licenças, orçamentos por categoria, pipeline com LODs automáticos e revisão, registro de assets |
 | [adr/README.md](adr/README.md) | Registro de decisões (D1–D40) e modelo de ADR |
 | [GLOSSARY.md](GLOSSARY.md) | Glossário |
+| [devlog/README.md](devlog/README.md) | Diário de desenvolvimento: material para posts no LinkedIn |
 
 ## Resumo das decisões da revisão (20/12/2026)
 

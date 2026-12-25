@@ -173,7 +173,9 @@ src/
   app/                  # composição: cria o host e injeta na UI; main.tsx
 tools/
   map-viewer/           # página 2D que usa só o core (draw/ é compartilhado)
-  assets/               # scripts gltfpack / toktx
+  assets/               # pipeline de assets: LODs (gltfpack/Blender), impostores, KTX2, validação
+  asset-review/         # página de revisão de LODs (ver ASSETS.md §4.4)
+assets-src/             # fontes em alta + manifestos *.asset.json (Git LFS; fora do deploy)
 tests/
   golden/               # hashes por seed + generatorVersion
   e2e/                  # Playwright (Chromium + Firefox)
@@ -181,6 +183,7 @@ public/
   assets/               # GLB, KTX2
   _headers              # COOP/COEP (Cloudflare Pages)
 docs/
+  devlog/               # entradas para posts (LinkedIn)
 ```
 
 ### 4.2 Regras de dependência
