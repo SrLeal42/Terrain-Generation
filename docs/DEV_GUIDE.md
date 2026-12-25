@@ -17,7 +17,7 @@ Projeto isolado, sem React: BabylonJS e, se necessário, Havok. É uma **prova d
 **Setup**
 - [x] Repositório com a estrutura de pastas da [SPEC §4](SPEC.md#4-estrutura-do-repositório-e-regras-de-dependência), aliases, lint de fronteiras e lint de determinismo.
 - [x] Versões fixadas (BabylonJS, Havok, Vite) e lockfile.
-- [ ] Deploy no Cloudflare Pages com `_headers` (COOP/COEP) e verificação de `crossOriginIsolated`.
+- [x] Deploy no Cloudflare Pages com `_headers` (COOP/COEP) e verificação de `crossOriginIsolated`.
 - [x] `core/math`: hash32, PRNG, FNV-1a, codificação base36 da seed.
 - [x] CI com Vitest e Playwright (Chromium + Firefox) desde o primeiro teste.
 
