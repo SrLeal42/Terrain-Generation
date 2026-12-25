@@ -15,127 +15,127 @@
 Projeto isolado, sem React: BabylonJS e, se necessário, Havok. É uma **prova de viabilidade técnica**, não a primeira funcionalidade do produto. Cada subfase tem critério próprio.
 
 **Setup**
-- Repositório com a estrutura de pastas da [SPEC §4](SPEC.md#4-estrutura-do-repositório-e-regras-de-dependência), aliases, lint de fronteiras e lint de determinismo.
-- Versões fixadas (BabylonJS, Havok, Vite) e lockfile.
-- Deploy no Cloudflare Pages com `_headers` (COOP/COEP) e verificação de `crossOriginIsolated`.
-- `core/math`: hash32, PRNG, FNV-1a, codificação base36 da seed.
-- CI com Vitest e Playwright (Chromium + Firefox) desde o primeiro teste.
+- [x] Repositório com a estrutura de pastas da [SPEC §4](SPEC.md#4-estrutura-do-repositório-e-regras-de-dependência), aliases, lint de fronteiras e lint de determinismo.
+- [x] Versões fixadas (BabylonJS, Havok, Vite) e lockfile.
+- [ ] Deploy no Cloudflare Pages com `_headers` (COOP/COEP) e verificação de `crossOriginIsolated`.
+- [x] `core/math`: hash32, PRNG, FNV-1a, codificação base36 da seed.
+- [x] CI com Vitest e Playwright (Chromium + Firefox) desde o primeiro teste.
 
 **0a. Representação e consulta do terreno**
-- Heightmap 129 × 129, malha visual e `querySurface` com **interpolação baricêntrica**; normal; assinatura com `yHint` (só camada 0).
-- Teste de bordas entre dois chunks e de continuidade entre níveis de LOD (função única com corte de oitavas por Nyquist).
-- Textura `R32F`: criação, leitura no vertex shader (`texelFetch`), atualização e correspondência com o `Float32Array`; conferir as extensões reais do contexto WebGL2.
-- Floating origin nativo (`useLargeWorldRendering`) com o vertex shader customizado.
-- Primeiros golden tests e teste de determinismo entre navegadores.
+- [ ] Heightmap 129 × 129, malha visual e `querySurface` com **interpolação baricêntrica**; normal; assinatura com `yHint` (só camada 0).
+- [ ] Teste de bordas entre dois chunks e de continuidade entre níveis de LOD (função única com corte de oitavas por Nyquist).
+- [ ] Textura `R32F`: criação, leitura no vertex shader (`texelFetch`), atualização e correspondência com o `Float32Array`; conferir as extensões reais do contexto WebGL2.
+- [ ] Floating origin nativo (`useLargeWorldRendering`) com o vertex shader customizado.
+- [ ] Primeiros golden tests e teste de determinismo entre navegadores.
 
 **0b. Veículo simplificado**
-- Quatro sondas de roda, mola e amortecedor, direção por teclado, **sem modelo de pneu**.
-- Passo fixo com acumulador, a 60 e a 120 Hz, com limite de substeps e **interpolação de renderização**.
-- Inclinação, normal, troca de superfície, estabilidade em diferentes velocidades; comparação entre normais facetadas e suavizadas para a física.
-- Gravação e reprodução de entrada.
+- [ ] Quatro sondas de roda, mola e amortecedor, direção por teclado, **sem modelo de pneu**.
+- [ ] Passo fixo com acumulador, a 60 e a 120 Hz, com limite de substeps e **interpolação de renderização**.
+- [ ] Inclinação, normal, troca de superfície, estabilidade em diferentes velocidades; comparação entre normais facetadas e suavizadas para a física.
+- [ ] Gravação e reprodução de entrada.
 
 **0c. Colisões com obstáculos**
-- Caixa representando o veículo; obstáculos pequenos e grandes; testes a 30, 60 e 70 m/s.
-- Comparação entre colisão própria (volume varrido e raycasts), carro como corpo do Havok e a combinação dos dois.
-- Verificar se existe CCD ou shape sweep utilizável no Havok V2 do Babylon.
-- Teste do Heightfield do Havok (criar, alterar dados, recriar).
+- [ ] Caixa representando o veículo; obstáculos pequenos e grandes; testes a 30, 60 e 70 m/s.
+- [ ] Comparação entre colisão própria (volume varrido e raycasts), carro como corpo do Havok e a combinação dos dois.
+- [ ] Verificar se existe CCD ou shape sweep utilizável no Havok V2 do Babylon.
+- [ ] Teste do Heightfield do Havok (criar, alterar dados, recriar).
 
 **0d. Streaming**
-- Câmera livre a ~70 m/s, chunks gerados por Workers (pool de 1 a 3), fila priorizada, fila de commit por frame, carga e descarga, LOD simplificado.
-- Medição de frame time, throughput de geração, memória e tempo de reconstrução de chunks.
+- [ ] Câmera livre a ~70 m/s, chunks gerados por Workers (pool de 1 a 3), fila priorizada, fila de commit por frame, carga e descarga, LOD simplificado.
+- [ ] Medição de frame time, throughput de geração, memória e tempo de reconstrução de chunks.
 
 **Extras**
-- Benchmark WebGL2 × WebGPU no PC de referência.
+- [ ] Benchmark WebGL2 × WebGPU no PC de referência.
 
 **Critérios de conclusão**
-- **Setup**: deploy funcionando com `crossOriginIsolated === true`; lints de fronteira e de determinismo ativos no CI.
-- **0a**: altura e normal consultadas coincidem com a superfície visual (tolerância < 1 cm); consulta contínua entre chunks e entre níveis de LOD; hash de chunk **idêntico em Chromium e Firefox**; textura `R32F` coerente com o `Float32Array`.
-- **0b**: carro estável em passo fixo, sem atravessar nem flutuar, subindo e descendo inclinações, a 60 e 120 Hz, sem tremido visual em monitor de alta frequência; reprodução de entrada determinística.
-- **0c**: sem atravessamento de obstáculos nas velocidades e tamanhos testados; **decisão registrada** (ADR) entre colisão própria e Havok.
-- **0d**: fly-through a ~70 m/s com p99 ≤ 16,7 ms no PC de referência e sem pop-in visível dentro do raio de neblina; throughput e reconstrução medidos e registrados.
+- [ ] **Setup**: deploy funcionando com `crossOriginIsolated === true`; lints de fronteira e de determinismo ativos no CI.
+- [ ] **0a**: altura e normal consultadas coincidem com a superfície visual (tolerância < 1 cm); consulta contínua entre chunks e entre níveis de LOD; hash de chunk **idêntico em Chromium e Firefox**; textura `R32F` coerente com o `Float32Array`.
+- [ ] **0b**: carro estável em passo fixo, sem atravessar nem flutuar, subindo e descendo inclinações, a 60 e 120 Hz, sem tremido visual em monitor de alta frequência; reprodução de entrada determinística.
+- [ ] **0c**: sem atravessamento de obstáculos nas velocidades e tamanhos testados; **decisão registrada** (ADR) entre colisão própria e Havok.
+- [ ] **0d**: fly-through a ~70 m/s com p99 ≤ 16,7 ms no PC de referência e sem pop-in visível dentro do raio de neblina; throughput e reconstrução medidos e registrados.
 
 ### Fase 1 — Terreno
 
-- Ruído em camadas (macro, meso, micro na CPU), biomas por máscaras, `SurfaceMap`.
-- **CDLOD** completo com morph e skirts; LOD do gerador.
-- Materiais (splat com texture arrays); esquema de parâmetros com `paramsSchemaVersion` e migrações; presets.
-- Contrato `WorldHost`, `FakeWorldHost`, store de parâmetros, painel gerado do esquema, `<WorldCanvas />`.
-- **Overlay de debug** (métricas + minimapa com camadas de terreno) e **map viewer**.
-- Serialização da seed e parâmetros na URL.
+- [ ] Ruído em camadas (macro, meso, micro na CPU), biomas por máscaras, `SurfaceMap`.
+- [ ] **CDLOD** completo com morph e skirts; LOD do gerador.
+- [ ] Materiais (splat com texture arrays); esquema de parâmetros com `paramsSchemaVersion` e migrações; presets.
+- [ ] Contrato `WorldHost`, `FakeWorldHost`, store de parâmetros, painel gerado do esquema, `<WorldCanvas />`.
+- [ ] **Overlay de debug** (métricas + minimapa com camadas de terreno) e **map viewer**.
+- [ ] Serialização da seed e parâmetros na URL.
 
 **Critérios**
-- Seeds e parâmetros diferentes produzem terrenos visualmente distintos e interessantes.
-- Sem rachaduras nem pop-in perceptível nas transições de LOD.
-- Recarga seletiva funcionando (alterar um parâmetro invalida só o necessário).
-- 60 FPS no PC de referência no preset alto.
-- A UI funciona com `FakeWorldHost`, sem Babylon; a engine roda sem React; o lint de fronteiras passa.
-- Arrastar um slider durante o fly-through não causa re-render por frame nem aumenta o frame time de forma mensurável.
-- Link com seed abre o mesmo mundo em Chromium e Firefox.
+- [ ] Seeds e parâmetros diferentes produzem terrenos visualmente distintos e interessantes.
+- [ ] Sem rachaduras nem pop-in perceptível nas transições de LOD.
+- [ ] Recarga seletiva funcionando (alterar um parâmetro invalida só o necessário).
+- [ ] 60 FPS no PC de referência no preset alto.
+- [ ] A UI funciona com `FakeWorldHost`, sem Babylon; a engine roda sem React; o lint de fronteiras passa.
+- [ ] Arrastar um slider durante o fly-through não causa re-render por frame nem aumenta o frame time de forma mensurável.
+- [ ] Link com seed abre o mesmo mundo em Chromium e Firefox.
 
 ### Fase 2 — Estradas
 
 **Primeira entrega da fase: benchmark de streaming com estradas procedurais.** Antes de refinar geometria e variedade, implementar o mínimo do planejamento macro/local + A\* + spline e medir, a ~70 m/s, o custo da fila regional, do halo e da entrada em regiões novas. É o maior risco técnico do projeto e deve aparecer cedo.
 
-- Planejamento hierárquico (macrorregiões e regiões locais), corredores, A\* grosseiro + otimização da spline.
-- **Grafo viário completo** (todos os `JunctionKind` no modelo), com geometria de `continuation`, `t` e `cross`.
-- Velocidade de projeto, ritmo, distância de frenagem e visibilidade.
-- Geometria, banking, corte e aterro, rebaixo sob a pista, altura e superfície de estrada em `querySurface`.
-- Estrada distante como splat; depth bias e plano near ajustados.
-- Identidade determinística dos segmentos e halo de dependência espacial.
-- Estradas resolvidas em todo o alcance do preset.
-- Camadas de estrada no minimapa e no map viewer.
+- [ ] Planejamento hierárquico (macrorregiões e regiões locais), corredores, A\* grosseiro + otimização da spline.
+- [ ] **Grafo viário completo** (todos os `JunctionKind` no modelo), com geometria de `continuation`, `t` e `cross`.
+- [ ] Velocidade de projeto, ritmo, distância de frenagem e visibilidade.
+- [ ] Geometria, banking, corte e aterro, rebaixo sob a pista, altura e superfície de estrada em `querySurface`.
+- [ ] Estrada distante como splat; depth bias e plano near ajustados.
+- [ ] Identidade determinística dos segmentos e halo de dependência espacial.
+- [ ] Estradas resolvidas em todo o alcance do preset.
+- [ ] Camadas de estrada no minimapa e no map viewer.
 
 **Critérios**
-- Estradas **contínuas** entre chunks e determinísticas (incluindo entre navegadores).
-- Curvatura e inclinação dentro dos limites da velocidade de projeto, verificados em N seeds por teste automatizado.
-- Variedade de curvas e distância de frenagem respeitada antes de curvas lentas.
-- Estrada sem flutuar, sem enterrar e sem z-fighting, perto e longe.
-- Consulta de estrada coincide com a malha renderizada dentro da tolerância.
-- O mesmo segmento gera a mesma spline independentemente do chunk que o consulta e da distância.
-- Fly-through a ~70 m/s em rodovia com p99 dentro do orçamento; picos ao entrar em região nova medidos e mitigados.
+- [ ] Estradas **contínuas** entre chunks e determinísticas (incluindo entre navegadores).
+- [ ] Curvatura e inclinação dentro dos limites da velocidade de projeto, verificados em N seeds por teste automatizado.
+- [ ] Variedade de curvas e distância de frenagem respeitada antes de curvas lentas.
+- [ ] Estrada sem flutuar, sem enterrar e sem z-fighting, perto e longe.
+- [ ] Consulta de estrada coincide com a malha renderizada dentro da tolerância.
+- [ ] O mesmo segmento gera a mesma spline independentemente do chunk que o consulta e da distância.
+- [ ] Fly-through a ~70 m/s em rodovia com p99 dentro do orçamento; picos ao entrar em região nova medidos e mitigados.
 
-**Fase 2b (opcional, ligada ao projeto futuro):** protótipo do modelo de pneu e drift sobre a estrada real.
+- [ ] **Fase 2b (opcional, ligada ao projeto futuro):** protótipo do modelo de pneu e drift sobre a estrada real.
 
 ### Fase 3 — Cidades
 
-- Escolha de sítio, malha viária urbana no grafo, lotes, WFC (tiles 2D), plataformas, colisores simplificados.
-- Junções urbanas e saídas no mesmo nível (`rampSplit`, `rampMerge`) ligando rodovias a cidades.
+- [ ] Escolha de sítio, malha viária urbana no grafo, lotes, WFC (tiles 2D), plataformas, colisores simplificados.
+- [ ] Junções urbanas e saídas no mesmo nível (`rampSplit`, `rampMerge`) ligando rodovias a cidades.
 
 **Critérios**
-- Cidades **conectadas** à rede (por saídas ou junções) e internamente conectadas.
-- Sem prédios em terreno inadequado; determinísticas por seed/região.
-- Prédios não atravessáveis perto do carro, com colisores criados sob demanda.
-- É possível dirigir rodovia → saída → cidade → outra estrada sem interrupção.
+- [ ] Cidades **conectadas** à rede (por saídas ou junções) e internamente conectadas.
+- [ ] Sem prédios em terreno inadequado; determinísticas por seed/região.
+- [ ] Prédios não atravessáveis perto do carro, com colisores criados sob demanda.
+- [ ] É possível dirigir rodovia → saída → cidade → outra estrada sem interrupção.
 
 ### Fase 4 — Instancing e otimização
 
-- Thin Instances por modelo/LOD/chunk, cadeia de LOD dos assets, impostores octaédricos, KTX2.
-- Pipeline de assets com geração automática de LODs, manifestos, `tools/asset-review` e verificação no CI ([ASSETS §4](ASSETS.md#4-pipeline)).
-- Instâncias ajustadas à altura do nó do CDLOD.
-- Culling espacial, vegetação por densidade, orçamentos por categoria.
+- [ ] Thin Instances por modelo/LOD/chunk, cadeia de LOD dos assets, impostores octaédricos, KTX2.
+- [ ] Pipeline de assets com geração automática de LODs, manifestos, `tools/asset-review` e verificação no CI ([ASSETS §4](ASSETS.md#4-pipeline)).
+- [ ] Instâncias ajustadas à altura do nó do CDLOD.
+- [ ] Culling espacial, vegetação por densidade, orçamentos por categoria.
 
 **Critérios**
-- Orçamentos de triângulos e memória dos presets respeitados.
-- Sem queda de FPS ao atravessar regiões densas; draw calls dentro do orçamento medido.
-- Nenhum objeto flutuando ou enterrado sobre terreno em LOD grosseiro.
+- [ ] Orçamentos de triângulos e memória dos presets respeitados.
+- [ ] Sem queda de FPS ao atravessar regiões densas; draw calls dentro do orçamento medido.
+- [ ] Nenhum objeto flutuando ou enterrado sobre terreno em LOD grosseiro.
 
 ### Fase 5 — Complementos
 
-- Trânsito, rotatórias (`roundabout`), painel completo com avisos de custo, curvatura do mundo.
-- Modos editor e exploração.
-- Compartilhamento de mundo por URL com aviso de `generatorVersion` diferente.
-- Áudio simples (desejável).
-- Refinamento visual; WebGPU opcional, se os testes justificarem.
+- [ ] Trânsito, rotatórias (`roundabout`), painel completo com avisos de custo, curvatura do mundo.
+- [ ] Modos editor e exploração.
+- [ ] Compartilhamento de mundo por URL com aviso de `generatorVersion` diferente.
+- [ ] Áudio simples (desejável).
+- [ ] Refinamento visual; WebGPU opcional, se os testes justificarem.
 
 **Critérios**
-- Aplicação funcional, interativa e apresentável como projeto independente.
-- 30 FPS no preset baixo em máquina sem GPU dedicada.
+- [ ] Aplicação funcional, interativa e apresentável como projeto independente.
+- [ ] 30 FPS no preset baixo em máquina sem GPU dedicada.
 
 ### Futuro (API preparada)
 
-- Trevos (`interchange`), viadutos e pontes (`layer > 0`, `yHint`).
-- Engine em Worker com `OffscreenCanvas`.
-- Rust/WASM nas rotinas que o profiling apontar.
+- [ ] Trevos (`interchange`), viadutos e pontes (`layer > 0`, `yHint`).
+- [ ] Engine em Worker com `OffscreenCanvas`.
+- [ ] Rust/WASM nas rotinas que o profiling apontar.
 
 ---
 
