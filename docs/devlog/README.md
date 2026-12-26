@@ -14,6 +14,7 @@ Diário de desenvolvimento do projeto. Cada entrada guarda o material bruto para
 | Data | Entrada | Tema | Post |
 | --- | --- | --- | --- |
 | 20/12/2026 | [Planejamento](2026-12-20-planejamento.md) | Arquitetura antes do código | Rascunho |
+| 25/12/2026 | [Fase 0a — Terreno R32F e Floating Origin](2026-12-25-fase0a-terreno-r32f-floating-origin.md) | R32F bit-a-bit e 154.605 km sem jitter | Rascunho |
 
 Status do post: **Ideia** · **Rascunho** · **Publicado** (com link).
 

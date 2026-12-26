@@ -24,9 +24,9 @@ Projeto isolado, sem React: BabylonJS e, se necessário, Havok. É uma **prova d
 **0a. Representação e consulta do terreno**
 - [x] Heightmap 129 × 129, malha visual e `querySurface` com **interpolação baricêntrica**; normal; assinatura com `yHint` (só camada 0).
 - [x] Teste de bordas entre dois chunks e de continuidade entre níveis de LOD (função única com corte de oitavas por Nyquist).
-- [ ] Textura `R32F`: criação, leitura no vertex shader (`texelFetch`), atualização e correspondência com o `Float32Array`; conferir as extensões reais do contexto WebGL2.
-- [ ] Floating origin nativo (`useLargeWorldRendering`) com o vertex shader customizado.
-- [ ] Primeiros golden tests e teste de determinismo entre navegadores.
+- [x] Textura `R32F`: criação, leitura no vertex shader (`texelFetch`), atualização e correspondência com o `Float32Array`; conferir as extensões reais do contexto WebGL2.
+- [x] Floating origin nativo (`useLargeWorldRendering`) com o vertex shader customizado.
+- [x] Primeiros golden tests e teste de determinismo entre navegadores.
 
 **0b. Veículo simplificado**
 - [ ] Quatro sondas de roda, mola e amortecedor, direção por teclado, **sem modelo de pneu**.
@@ -49,7 +49,7 @@ Projeto isolado, sem React: BabylonJS e, se necessário, Havok. É uma **prova d
 
 **Critérios de conclusão**
 - [ ] **Setup**: deploy funcionando com `crossOriginIsolated === true`; lints de fronteira e de determinismo ativos no CI.
-- [ ] **0a**: altura e normal consultadas coincidem com a superfície visual (tolerância < 1 cm); consulta contínua entre chunks e entre níveis de LOD; hash de chunk **idêntico em Chromium e Firefox**; textura `R32F` coerente com o `Float32Array`.
+- [x] **0a**: altura e normal consultadas coincidem com a superfície visual (tolerância < 1 cm); consulta contínua entre chunks e entre níveis de LOD; hash de chunk **idêntico em Chromium e Firefox**; textura `R32F` coerente com o `Float32Array`.
 - [ ] **0b**: carro estável em passo fixo, sem atravessar nem flutuar, subindo e descendo inclinações, a 60 e 120 Hz, sem tremido visual em monitor de alta frequência; reprodução de entrada determinística.
 - [ ] **0c**: sem atravessamento de obstáculos nas velocidades e tamanhos testados; **decisão registrada** (ADR) entre colisão própria e Havok.
 - [ ] **0d**: fly-through a ~70 m/s com p99 ≤ 16,7 ms no PC de referência e sem pop-in visível dentro do raio de neblina; throughput e reconstrução medidos e registrados.
