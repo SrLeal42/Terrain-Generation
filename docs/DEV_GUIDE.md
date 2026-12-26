@@ -22,8 +22,8 @@ Projeto isolado, sem React: BabylonJS e, se necessário, Havok. É uma **prova d
 - [x] CI com Vitest e Playwright (Chromium + Firefox) desde o primeiro teste.
 
 **0a. Representação e consulta do terreno**
-- [ ] Heightmap 129 × 129, malha visual e `querySurface` com **interpolação baricêntrica**; normal; assinatura com `yHint` (só camada 0).
-- [ ] Teste de bordas entre dois chunks e de continuidade entre níveis de LOD (função única com corte de oitavas por Nyquist).
+- [x] Heightmap 129 × 129, malha visual e `querySurface` com **interpolação baricêntrica**; normal; assinatura com `yHint` (só camada 0).
+- [x] Teste de bordas entre dois chunks e de continuidade entre níveis de LOD (função única com corte de oitavas por Nyquist).
 - [ ] Textura `R32F`: criação, leitura no vertex shader (`texelFetch`), atualização e correspondência com o `Float32Array`; conferir as extensões reais do contexto WebGL2.
 - [ ] Floating origin nativo (`useLargeWorldRendering`) com o vertex shader customizado.
 - [ ] Primeiros golden tests e teste de determinismo entre navegadores.

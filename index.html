@@ -3,23 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Terrain Generation — Fase 0 Setup</title>
+    <title>Terrain Generation — Fase 0a</title>
     <style>
       html, body {
         margin: 0;
         width: 100%;
         height: 100%;
+        overflow: hidden;
         background: #0d1117;
         color: #e6edf3;
         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       }
+      #render-canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        outline: none;
+      }
       #status {
-        padding: 24px;
-        line-height: 1.6;
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        padding: 10px 14px;
+        background: rgba(13, 17, 23, 0.78);
+        border: 1px solid rgba(230, 237, 243, 0.16);
+        border-radius: 6px;
+        font-size: 12px;
+        line-height: 1.5;
+        pointer-events: none;
+        white-space: pre;
       }
     </style>
   </head>
   <body>
+    <canvas id="render-canvas" tabindex="0"></canvas>
     <main id="status">Inicializando...</main>
     <script type="module" src="/src/app/main.ts"></script>
   </body>
