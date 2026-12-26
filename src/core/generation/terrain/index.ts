@@ -8,3 +8,4 @@ export {
 export type { TerrainChunkData, TerrainGenConfig, TerrainSeed } from './types';
 export { gradientNoise2D, hashFloat32Array, sampleBaseHeight } from './noise';
 export { allocateTerrainChunkData, generateTerrainChunk } from './heightmap';
+export { GENERATOR_VERSION } from '../version';

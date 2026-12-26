@@ -46,8 +46,49 @@ export const TERRAIN_SHADER_CONFIG: Readonly<TerrainShaderConfig> = {
   diffuseStrength: 0.72,
 };
 
-/** Chunks (cx, cz) carregados no preview da Fase 0a. */
+/**
+ * Chunks (relX, relZ) ao redor do chunk sob o foco.
+ * O primeiro elemento [0, 0] é sempre o chunk central sob o foco (usado no hash/readback).
+ */
 export const PHASE0A_PREVIEW_CHUNKS: readonly (readonly [number, number])[] = [
   [0, 0],
   [1, 0],
+  [-1, 0],
+  [0, 1],
+  [0, -1],
+  [1, 1],
+  [-1, 1],
+  [1, -1],
+  [-1, -1],
 ];
+
+export type Phase0aJumpMode = 'add' | 'set';
+
+export interface Phase0aJumpPreset {
+  /** Rótulo exibido no botão da HUD. */
+  readonly label: string;
+  /** 'add' soma ao foco atual; 'set' define a coordenada absoluta (ex.: reset em 0 m). */
+  readonly mode: Phase0aJumpMode;
+  /** Deslocamento ou coordenada X em metros. */
+  readonly metersX: number;
+  /** Deslocamento ou coordenada Z em metros (padrão: 0). */
+  readonly metersZ?: number;
+}
+
+/**
+ * Configuração de navegação e saltos da Fase 0a.
+ * - `nudgeMeters`: quanto anda por toque rápido na seta/botão (ex.: 1 m, 16 m, 128 m).
+ * - `holdSpeedMetersPerSec`: velocidade contínua ao segurar a seta/botão (m/s).
+ * - `jumpPresets`: botões de salto/reset da HUD (altere livremente para demo ou teste de limite).
+ */
+export const PHASE0A_NAV_CONFIG = {
+  nudgeMeters: 1,
+  holdSpeedMetersPerSec: 40,
+  jumpPresets: [
+    { label: 'Reset 0 m', mode: 'set', metersX: 0, metersZ: 0 },
+    { label: '+1 km', mode: 'add', metersX: 1_000 },
+    { label: '+100 km', mode: 'add', metersX: 100_000 },
+    { label: '+1.000 km', mode: 'add', metersX: 1_000_000 },
+    { label: '+10.000 km', mode: 'add', metersX: 10_000_000 },
+  ] as readonly Phase0aJumpPreset[],
+} as const;

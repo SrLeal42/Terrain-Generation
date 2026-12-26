@@ -21,24 +21,52 @@
         touch-action: none;
         outline: none;
       }
-      #status {
+            #hud {
         position: fixed;
         top: 12px;
         left: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
         padding: 10px 14px;
-        background: rgba(13, 17, 23, 0.78);
+        background: rgba(13, 17, 23, 0.84);
         border: 1px solid rgba(230, 237, 243, 0.16);
         border-radius: 6px;
         font-size: 12px;
-        line-height: 1.5;
-        pointer-events: none;
+        line-height: 1.45;
+      }
+      #status {
+        margin: 0;
         white-space: pre;
+        pointer-events: none;
+      }
+      .hud-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .hud-btn {
+        background: #161b22;
+        color: #e6edf3;
+        border: 1px solid rgba(230, 237, 243, 0.24);
+        border-radius: 4px;
+        padding: 4px 8px;
+        font: inherit;
+        cursor: pointer;
+      }
+      .hud-btn:hover {
+        background: #21262d;
+        border-color: rgba(230, 237, 243, 0.45);
       }
     </style>
   </head>
   <body>
     <canvas id="render-canvas" tabindex="0"></canvas>
-    <main id="status">Inicializando...</main>
+    <aside id="hud">
+      <main id="status">Inicializando...</main>
+      <div id="step-controls" class="hud-row"></div>
+      <div id="jump-controls" class="hud-row"></div>
+    </aside>
     <script type="module" src="/src/app/main.ts"></script>
   </body>
 </html>
